@@ -56,6 +56,14 @@ A config file is opened once and read through a 1 MiB limit. A file over 1 MiB, 
 
 Checked per server. A server has a deny list when it has a non-empty `disabledTools`, `deniedTools`, `alwaysDeny` or `deny` array, or when the top-level `permissions.deny` array has an entry equal to `mcp__<server>` or starting with `mcp__<server>__`. Empty arrays, `null` and wrong-typed values do not count, and a deny list on one server never clears another. Other product keys are not inferred. See `docs/threat-model.md`.
 
+## CI
+
+`.github/workflows/ci.yml` runs `bash scripts/check.sh` on every push and pull request with `permissions: contents: read`. Action versions are pinned to commit SHAs.
+
+## Dependabot
+
+`.github/dependabot.yml` checks the `gomod` and `github-actions` ecosystems weekly with a 7-day cooldown. The module has no dependencies, so only the Actions updates have anything to act on.
+
 ## Pairing and review scripts
 
 `scripts/plan-review.sh` and `scripts/cross-review.sh` (and `cross-review.ps1`) come from a pairing kit and are optional. `cross-review.sh` sends the diff to another AI provider for review. The request is scanned with gitleaks first; if gitleaks is missing or fails, or the scan matches, nothing is sent. Secret-looking files (`.env*`, keys, credentials) are never sent. `plan-review.sh` sends a plan file through the same scan. See `CLAUDE.md` for the working agreements.
